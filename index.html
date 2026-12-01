@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achievement Log</title>
+<meta name="description" content="A personal dashboard to track engineering achievements for a portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#3f5568">
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="me">
+      <svg viewBox="0 0 84 84" aria-hidden="true"><defs><linearGradient id="av" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbfd0"/><stop offset="1" stop-color="#5f7f96"/></linearGradient></defs>
+        <circle cx="42" cy="42" r="40" fill="url(#av)" stroke="rgba(255,255,255,.6)" stroke-width="3"/>
+        <path d="M28 30h28v8a14 14 0 0 1-28 0z" fill="#f2d58a"/><path d="M28 32h-6a7 7 0 0 0 7 9M56 32h6a7 7 0 0 1-7 9" fill="none" stroke="#f2d58a" stroke-width="3"/>
+        <rect x="38" y="51" width="8" height="8" fill="#e5c06a"/><rect x="31" y="59" width="22" height="6" rx="2" fill="#e5c06a"/><path d="M34 33h4v10" stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none"/></svg>
+      <b>My Achievements</b>
+    </div>
+    <nav class="nav" id="nav" aria-label="Filter by category"></nav>
+    <div class="tools" aria-label="Portfolio tools">
+      <b class="tl">Portfolio tools</b>
+      <button type="button" id="copyBtn">Copy portfolio list</button>
+      <button type="button" id="bulletsBtn">Copy resume bullets</button>
+      <button type="button" id="pageBtn">Download portfolio page</button>
+      <button type="button" id="exportBtn">Export backup (JSON)</button>
+      <label id="importLbl">Import backup<input id="importFile" type="file" accept="application/json,.json" hidden></label>
+    </div>
+    <div class="promo"><b>Next up</b>Got a new win? Log it while the details are fresh.<button type="button" id="addSide">Add one now</button></div>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <h1>Dashboard</h1>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search achievements, skills…" aria-label="Search"></div>
+      <button class="btn" id="themeBtn" type="button" aria-label="Change theme">Theme: Auto</button>
+      <button class="btn primary" id="addBtn" type="button">+ Add</button>
+    </div>
+    <div id="banner"></div>
+
+    <section class="hero glass">
+      <div>
+        <h2 id="greet">Hello!</h2>
+        <p id="greetSub">Here's everything you've built, led and won.</p>
+        <div class="ready"><div class="readytop"><span>Portfolio readiness</span><b id="readyTxt">–</b></div><div class="readybar"><i id="readyFill"></i></div><small id="readyHint"></small></div>
+        <button class="btn primary" type="button" id="addHero">▶ Log an achievement</button>
+      </div>
+      <svg viewBox="0 0 280 170" aria-hidden="true">
+        <defs><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ea3b6"/><stop offset="1" stop-color="#5f758a"/></linearGradient>
+        <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a6"/><stop offset="1" stop-color="#c99b3e"/></linearGradient>
+        <linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa0b2"/><stop offset="1" stop-color="#4f6476"/></linearGradient></defs>
+        <ellipse cx="140" cy="158" rx="130" ry="8" fill="rgba(43,58,74,.18)"/>
+        <rect x="20" y="132" width="240" height="14" rx="5" fill="url(#sh)"/><rect x="20" y="132" width="240" height="3" rx="2" fill="rgba(255,255,255,.45)"/>
+        <g transform="translate(70 40)"><path d="M0 0h56v26a28 28 0 0 1-56 0z" fill="url(#gd)"/><path d="M0 6h-12a14 14 0 0 0 14 20M56 6h12a14 14 0 0 1-14 20" fill="none" stroke="#d9b459" stroke-width="5"/>
+          <rect x="22" y="54" width="12" height="18" fill="#c99b3e"/><rect x="10" y="72" width="36" height="20" rx="4" fill="#4f6476"/><rect x="10" y="72" width="36" height="4" rx="2" fill="rgba(255,255,255,.3)"/><path d="M10 6v18" stroke="rgba(255,255,255,.6)" stroke-width="4"/></g>
+        <g transform="translate(150 86)"><rect width="34" height="46" rx="3" fill="#7fb6b4"/><rect x="6" y="8" width="22" height="3" fill="rgba(255,255,255,.6)"/><rect x="36" y="8" width="28" height="38" rx="3" fill="#9d98c8"/><circle cx="50" cy="24" r="7" fill="rgba(255,255,255,.55)"/></g>
+        <g transform="translate(222 52)"><path d="M10 80h24l-4 0-3-20h-10z" fill="url(#pt)"/><path d="M4 52h36l-5 28H9z" fill="url(#pt)"/><path d="M22 52C10 40 6 22 12 8c8 10 12 26 10 44zM22 52c4-14 14-26 26-30-2 14-12 26-26 30zM22 52C14 44 0 40-8 42c6 8 18 12 30 10z" fill="#6f9e8e"/><path d="M22 52c0-14 2-30 10-42" stroke="#5a8676" stroke-width="2" fill="none"/></g>
+      </svg>
+    </section>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="two">
+      <section class="panel glass"><h3>By category <span class="pill">All time</span></h3><div class="bars" id="bars"></div></section>
+      <section class="panel glass"><h3>Top skills <span class="pill">Top 5</span></h3><div class="skillrows" id="skillrows"></div></section>
+    </div>
+
+    <section class="panel glass">
+      <h3>Achievements <span class="toolsrow">
+        <span class="seg" role="group" aria-label="View"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="timeline" aria-pressed="false">Timeline</button></span>
+        <select id="status" aria-label="Filter by status"><option value="all">All statuses</option><option value="Done">Done</option><option value="In progress">In progress</option><option value="star">Starred only</option><option value="incomplete">Needs details</option></select>
+        <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="ready">Least complete</option></select></span></h3>
+      <div id="active" class="active"></div>
+      <ol class="log" id="log"><li class="empty">Loading your achievements…</li></ol>
+      <p class="keys">Shortcuts: <kbd>N</kbd> new · <kbd>/</kbd> search · <kbd>Esc</kbd> close · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo delete</p>
+    </section>
+  </main>
+</div>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <form id="form" autocomplete="off">
+    <h2 id="formTitle">Add achievement</h2>
+    <label>Title<input id="f_title" required maxlength="200" placeholder="e.g. Won 1st place at Automata Hackathon"></label>
+    <div class="row2">
+      <label>Category<select id="f_category"></select></label>
+      <label>Date<input id="f_date" type="date"></label>
+    </div>
+    <div class="row2">
+      <label>Where / role<input id="f_org" maxlength="200" placeholder="e.g. Team lead · 5 members"></label>
+      <label>Status<select id="f_status"><option>Done</option><option>In progress</option></select></label>
+    </div>
+    <label>Impact / result<textarea id="f_impact" placeholder="What happened? Use numbers: rank, users, % improvement…"></textarea></label>
+    <label>Skills &amp; tech (comma separated)<input id="f_skills" placeholder="Python, Flask, MongoDB"></label>
+    <label>Link / proof<input id="f_link" type="url" placeholder="https://github.com/…"></label>
+    <label>Details / story<textarea id="f_details" placeholder="How it works, your part, what you learned"></textarea></label>
+    <label>Still to add<input id="f_todo" placeholder="Anything you still need to fill in"></label>
+    <label class="check"><input id="f_port" type="checkbox"> Show on my portfolio</label>
+    <div class="formacts">
+      <button class="btn" type="button" id="cancelBtn">Cancel</button>
+      <button class="btn primary" type="submit" id="saveBtn">Save</button>
+    </div>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastAct" hidden></button></div>
+
+<script src="data/seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

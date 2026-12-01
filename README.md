@@ -1,6 +1,7 @@
 # Achievement Log
 
 A personal dashboard for tracking my engineering achievements (projects, internships, hackathons and leadership roles) so I have everything ready for my portfolio and resume.
+**Live demo:** [farheenmariam3-dotcom.github.io/Personal-Engineering-achievement-tracker](https://farheenmariam3-dotcom.github.io/Personal-Engineering-achievement-tracker/)
 
 ## Features
 
